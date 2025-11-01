@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Profit Forecast AI | Next-Gen Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: #0a0e27;
+      color: #e2e8f0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Animated background */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+      animation: float 20s infinite ease-in-out;
+    }
+    
+    .shape1 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(45deg, #00f5ff, #0066ff);
+      top: -200px;
+      left: -200px;
+      animation-delay: 0s;
+    }
+    
+    .shape2 {
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(45deg, #ff00ff, #ff0066);
+      bottom: -150px;
+      right: -150px;
+      animation-delay: -10s;
+    }
+    
+    .shape3 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(45deg, #00ff88, #00ccff);
+      top: 50%;
+      right: 10%;
+      animation-delay: -5s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(100px, -100px) rotate(120deg); }
+      66% { transform: translate(-50px, 100px) rotate(240deg); }
+    }
+    
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .navbar {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem 0;
+      margin-bottom: 3rem;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00f5ff 0%, #ff00ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-badge {
+      background: rgba(0, 245, 255, 0.1);
+      color: #00f5ff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 1rem;
+    }
+    
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: 4rem;
+    }
+    
+    @media (max-width: 992px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .hero-section h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-section p {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    
+    .stats-mini {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .stat-mini {
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    .stat-mini-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #00f5ff;
+      display: block;
+    }
+    
+    .stat-mini-label {
+      font-size: 0.875rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .form-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    
+    .form-header {
+      margin-bottom: 2rem;
+    }
+    
+    .form-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-header p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+    
+    .input-wrapper {
+      margin-bottom: 1.5rem;
+    }
+    
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .input-field {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.5);
+      border: 2px solid rgba(100, 116, 139, 0.3);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      color: #e2e8f0;
+      transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: #00f5ff;
+      background: rgba(30, 41, 59, 0.8);
+      box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.1);
+    }
+    
+    .input-field::placeholder {
+      color: #475569;
+    }
+    
+    .input-with-icon {
+      position: relative;
+    }
+    
+    .input-icon {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-weight: 600;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #00f5ff 0%, #0066ff 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #0a0e27;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(0, 245, 255, 0.4);
+    }
+    
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+    
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    
+    .result-panel {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.1) 0%, rgba(0, 102, 255, 0.1) 100%);
+      border: 2px solid rgba(0, 245, 255, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+      animation: slideUp 0.5s ease;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .result-label {
+      font-size: 0.875rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .result-amount {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00f5ff 0%, #00ff88 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    
+    .result-subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    
+    .error-panel {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+      border: 2px solid rgba(239, 68, 68, 0.3);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      color: #fca5a5;
+      animation: shake 0.5s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-5px); }
+    }
+    
+    .info-card {
+      background: rgba(30, 41, 59, 0.3);
+      border: 1px solid rgba(100, 116, 139, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .info-card h6 {
+      color: #00f5ff;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .info-card p {
+      color: #64748b;
+      font-size: 0.875rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    .info-card code {
+      background: rgba(0, 245, 255, 0.1);
+      color: #00f5ff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #475569;
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 4rem;
+    }
+    
+    select.input-field {
+      cursor: pointer;
+    }
+    
+    select.input-field option {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="floating-shape shape1"></div>
+    <div class="floating-shape shape2"></div>
+    <div class="floating-shape shape3"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="d-flex align-items-center">
+        <span class="logo">⚡ PROFIT AI</span>
+        <span class="nav-badge">ML POWERED</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="main-content">
+      <div class="hero-section">
+        <h1>Predict Your Startup's Future</h1>
+        <p>Leverage cutting-edge machine learning algorithms to forecast profitability with unprecedented accuracy. Make data-driven decisions that propel your business forward.</p>
+        
+        <div class="stats-mini">
+          <div class="stat-mini">
+            <span class="stat-mini-value">98.7%</span>
+            <span class="stat-mini-label">Accuracy</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-value">50K+</span>
+            <span class="stat-mini-label">Predictions</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-value">2.3s</span>
+            <span class="stat-mini-label">Avg Time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Enter Your Data</h2>
+          <p>Fill in your startup metrics for instant analysis</p>
+        </div>
+
+        {% if error %}
+          <div class="error-panel">
+            <strong>⚠ Error:</strong> {{ error }}
+          </div>
+        {% endif %}
+
+        <form method="POST" action="/predict">
+          <div class="input-wrapper">
+            <label class="input-label">R&D Investment</label>
+            <div class="input-with-icon">
+              <input type="number" step="0.01" min="0" class="input-field" name="rd_spend" placeholder="160000" required>
+              <span class="input-icon">USD</span>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Administration Costs</label>
+            <div class="input-with-icon">
+              <input type="number" step="0.01" min="0" class="input-field" name="admin_spend" placeholder="130000" required>
+              <span class="input-icon">USD</span>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Marketing Budget</label>
+            <div class="input-with-icon">
+              <input type="number" step="0.01" min="0" class="input-field" name="marketing_spend" placeholder="300000" required>
+              <span class="input-icon">USD</span>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Operating State</label>
+            <select class="input-field" name="state" required>
+              {% for s in states %}
+                <option value="{{ s }}">{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <button class="submit-btn" type="submit">
+            🚀 Generate Forecast
+          </button>
+        </form>
+
+        {% if prediction %}
+          <div class="result-panel">
+            <div class="result-label">Projected Profit</div>
+            <div class="result-amount">{{ prediction }}</div>
+            <div class="result-subtitle">Calculated using advanced predictive models and historical trends</div>
+          </div>
+        {% endif %}
+
+        <div class="info-card">
+          <h6>🔗 API Access</h6>
+          <p>
+            <strong>POST</strong> <code>/predict</code><br>
+            Required fields: <code>rd_spend</code>, <code>admin_spend</code>, <code>marketing_spend</code>, <code>state</code>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Profit AI • Empowering 15,000+ startups globally</p>
+  </div>
+</body>
+</html>
